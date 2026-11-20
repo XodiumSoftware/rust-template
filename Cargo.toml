@@ -19,6 +19,32 @@ edition = "2024"
 # [package.metadata.cargo-machete]
 # Add this section if you use cargo-machete and need to ignore false positives.
 
+[lints.rust]
+# Deny missing documentation on all public items.
+missing_docs = "deny"
+# Deny all uses of `unsafe` code.
+unsafe_code = "deny"
+# Warn when a public item is not reachable from the crate root.
+unreachable_pub = "warn"
+# Warn on needless braces in `use` statements.
+unused_import_braces = "warn"
+# Warn on unnecessarily qualified names that are already in scope.
+unused_qualifications = "warn"
+# Warn on trivial casts such as `&x as &T` or pointer-to-pointer casts.
+trivial_casts = "warn"
+# Warn on trivial numeric casts such as `x as u32` where `x` is already `u32`.
+trivial_numeric_casts = "warn"
+# Warn when enum variants differ greatly in size, hinting at wasted space.
+variant_size_differences = "warn"
+# Warn on use of unstable compiler features.
+unstable_features = "warn"
+# Warn on declared `extern crate` items that are never used.
+unused_extern_crates = "warn"
+# Warn on lifetime parameters that are never used in the item body.
+unused_lifetimes = "warn"
+# Warn on lifetime parameters used only once, which can often be elided.
+single_use_lifetimes = "warn"
+
 [profile.release]
 # Optimization level. "z" optimizes for binary size; "s" balances size and speed;
 # 1-3 optimize increasingly for speed. Choose what fits your project.
