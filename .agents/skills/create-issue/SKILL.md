@@ -1,9 +1,9 @@
 ---
-name: add-issue
+name: create-issue
 description: Create GitHub issues for the current repository with the project's content conventions, built-in Type/Priority/Effort fields when available, Xodium Planning Board linkage for XodiumSoftware repos, and self-assignment. Use when asked to file, create, or track a task, bug, improvement, or plan item as an issue.
 ---
 
-# Add a GitHub Issue
+# Create a GitHub Issue
 
 Use this skill whenever work needs to be recorded as an issue. This skill is written for repositories created from the Rust template: resolve the repository first, and treat the fields and board below as optional when they are not available.
 
