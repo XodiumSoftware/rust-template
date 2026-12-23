@@ -22,3 +22,6 @@
 
 # Build output
 /dist
+
+# Issue drafting scratch space
+/.issues-tmp
