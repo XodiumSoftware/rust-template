@@ -27,6 +27,13 @@ cargo clean
 cargo clippy --all-targets --all-features -- -W clippy::pedantic -D warnings
 ```
 
+Builds go through `sccache`, set as `rustc-wrapper` in `.cargo/config.toml`. It
+caches `cargo build`, `cargo clippy` and `cargo test` across `cargo clean` and
+new worktrees; `sccache --show-stats` reports the hit rate and
+`sccache --stop-server` releases the daemon. The wrapper needs the server
+running, so a build that warns it cannot connect wants `sccache --start-server`.
+Remove the `rustc-wrapper` line if `sccache` is not installed.
+
 ## Architecture Overview
 
 ### Entry Points
