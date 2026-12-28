@@ -83,7 +83,6 @@ src/
 GitHub Actions workflows in `.github/workflows/`:
 
 - **rust.yml** — Lints, tests, and builds the project on every push and pull request.
-- **enforce_pr_title.yml** — Validates PR titles follow conventional commits.
 
 ## Memory System
 

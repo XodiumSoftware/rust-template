@@ -35,7 +35,7 @@ Pass the resulting `owner/repo` to `gh --repo` and the default branch to `--base
   ```
 
 - Name the branch `<type>/<kebab-slug>` with the type matching the change: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `ci`, or `deps`. Lowercase words joined by hyphens; no spaces.
-- The PR title must be a conventional commit: `<type>(<scope>): <description>`, using one of the types the check allows. A `deps` branch is titled `chore(deps): <description>` or `build(deps): <description>`. The scope is optional; write the description as the sentence that should appear in history. The template ships `enforce_pr_title.yml`, which fails a non-conforming title (except for Renovate and Dependabot PRs) and comments with the expected format; use the same format even when a derived repository removed it.
+- The PR title must be a conventional commit: `<type>(<scope>): <description>`, using one of the types the commit history allows. A `deps` branch is titled `chore(deps): <description>` or `build(deps): <description>`. The scope is optional; write the description as the sentence that should appear in history. Nothing checks the title now, and a squash merge makes it the commit message, so an off-format title lands on `main` uncorrected.
 - Push before creating the PR. `gh pr create` fails with `No commits between <base> and <branch>` when the branch carries no commits of its own.
 
 ## PR body
@@ -132,7 +132,7 @@ Do not create the PR as a draft unless the user asks for one.
 ## Pitfalls
 
 - A branch with no commits beyond the base is rejected; commit and push first.
-- A title that is not a conventional commit fails the `enforce_pr_title.yml` check when the repository has it, which leaves an explanatory bot comment. Fix the title, not the branch.
+- A title that is not a conventional commit is no longer caught by CI, and a squash merge commits it verbatim. Write the title correctly in the first place; the branch name does not matter.
 - Never merge with a merge commit; the template history is squash-only.
 - If a check fails, fix it on the same branch and push again. Do not open a second PR.
 - Template repositories copy files and branches, not settings or workflows that were added outside the template; check `.github/workflows/` before assuming the title rule or the check names.
