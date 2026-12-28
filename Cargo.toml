@@ -1,5 +1,5 @@
 [package]
-name = "<project_name>"
+name = "rust-template"
 # Version follows Semantic Versioning (MAJOR.MINOR.PATCH).
 # Bump MAJOR for breaking changes, MINOR for new features, and PATCH for fixes.
 version = "0.1.0"

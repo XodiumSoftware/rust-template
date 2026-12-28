@@ -1,6 +1,7 @@
-// Entry point for the application.
-// Replace this with your project's startup logic.
+//! Application entry point.
+//!
+//! Replace this with your project's startup logic.
 
 fn main() {
-    println!("Hello from {}!", rust_template::PROJECT_NAME);
+    println!("Hello from {}!", env!("CARGO_PKG_NAME"));
 }
