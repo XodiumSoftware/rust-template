@@ -64,13 +64,13 @@ just validate
 If the derived repository has no justfile, run the equivalent commands CI runs:
 
 ```bash
-cargo clippy --all-targets --all-features -- -W clippy::pedantic -D warnings
+cargo clippy --locked --all-targets --all-features -- -W clippy::pedantic -D warnings
 cargo fmt --all -- --check
-cargo test
-cargo build --release
+cargo test --locked
+cargo build --release --locked
 ```
 
-Adapt the commands to a renamed binary or a different MSRV; do not invent checks the workflow does not run.
+Adapt the commands to the derived repository's workflow; do not invent checks the workflow does not run.
 
 ## Workflow
 

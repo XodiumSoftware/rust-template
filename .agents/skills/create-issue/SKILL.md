@@ -33,7 +33,7 @@ Pass the resulting `owner/repo` to `gh --repo`. Never assume the template reposi
   - `## Proposal` with concrete steps.
   - `## Acceptance criteria` as `- [ ]` checkboxes.
   - `## Verification` with the exact commands or manual checks.
-- For this template, verification usually means `cargo test`, `cargo clippy --all-targets --all-features -- -W clippy::pedantic -D warnings`, and `cargo fmt --all -- --check`.
+- For this template, verification is `just validate`, which runs Clippy with pedantic lints, formatting, tests, and a release build.
 - Ground every claim in the current tree. Do not describe behavior from memory.
 - Do **not** put Priority, Effort, or Type in the body. They are built-in fields, not prose.
 - Query the repository's labels with `gh label list --repo <owner>/<repo> --limit 50`. Prefer the standard set:

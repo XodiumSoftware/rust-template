@@ -21,7 +21,7 @@ body:
   - type: textarea
     attributes:
       label: What are you trying to modify
-      description: Give as detailed of a description as you can for the skill that you want (include pictures/Videos if applicable)
+      description: Give as detailed a description as you can of the feature that you want (include pictures or videos if applicable)
       placeholder: The way I would implement this is ...
     validations:
       required: true

@@ -2,7 +2,7 @@
 //!
 //! Add modules and re-exports here as the project grows.
 
-/// Placeholder project name. Replace with the actual project name.
+/// Project name from the `CARGO_PKG_NAME` package metadata.
 pub const PROJECT_NAME: &str = env!("CARGO_PKG_NAME");
 
 /// Returns a greeting message for the project.

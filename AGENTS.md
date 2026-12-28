@@ -11,6 +11,9 @@
 ## Quick Commands
 
 ```bash
+# Run the full local validation suite
+just validate
+
 # Run tests
 cargo test
 
@@ -54,14 +57,14 @@ src/
 
 ### Key Conventions
 
-- **Register modules and re-exports in `src/lib.rs` explicitly.** Do not use `mod.rs` files, and do not nest `mod` declarations inside other module files. Every module in the crate must be declared directly in the crate root (`src/lib.rs`). Use `#[path = "..."]` attributes when a module file lives in a subdirectory.
-- All Clippy warnings enabled; run with `-W clippy::pedantic -D warnings` to catch pedantic lints as errors.
-- `unsafe_code` is not needed for most projects. Avoid it unless there is a clear, justified reason.
+- **Register project modules and re-exports in `src/lib.rs` explicitly.** Do not use `mod.rs` files, and do not nest project module declarations inside other module files. Every project module must be declared directly in the crate root (`src/lib.rs`). Use `#[path = "..."]` attributes when a module file lives in a subdirectory.
+- Clippy runs with pedantic lints enabled and warnings treated as errors through `-W clippy::pedantic -D warnings`.
+- `unsafe_code = "deny"` forbids unsafe code; change that lint deliberately if a project needs an exception.
 - Add `rustdoc` comments when you introduce public APIs, change interfaces, or add complex logic.
 
 ## Testing
 
-- Run tests with `cargo test`.
+- Run tests with `cargo test` or `just test`.
 - Add unit tests in the same file under `#[cfg(test)] mod tests` when they help isolate logic or prevent regressions.
 
 ## Claude Code Workflow
@@ -74,7 +77,7 @@ src/
     - Add new public APIs
     - Change component interfaces
     - Add complex logic
-    - **Run `cargo build`** or `cargo test` to verify compilation
+2. **Verification** — Run `just validate` to check linting, formatting, tests, and a release build.
 
 **Rule of thumb:** If a code change would confuse someone reading the docs, update the docs.
 
@@ -82,8 +85,8 @@ src/
 
 GitHub Actions workflows in `.github/workflows/`:
 
-- **rust.yml** — Lints, tests, and builds the project on every push and pull request.
+- **general.yml** — Lints, tests, and builds on pushes and pull requests targeting `main` or `dev`, plus manual workflow dispatches. Clippy, tests, and the release build use `--locked` with the tracked `Cargo.lock`.
 
 ## Memory System
 
-This project uses Claude Code's persistent memory in `.claude/memory/`. These files persist across sessions and different PCs. Review `MEMORY.md` for existing context about the user and project.
+Claude Code memory under `.claude/` is local and gitignored, so it is not tracked or shared across PCs. Review `.claude/memory/MEMORY.md` for existing local context when it exists.
